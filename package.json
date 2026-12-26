@@ -1,0 +1,1 @@
+{ "name": "typing-trainer", "version": "1.0.0", "private": true, "description": "Touch-typing trainer with finger guide, WPM and key heatmap", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

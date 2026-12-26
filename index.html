@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing Trainer — learn touch typing step by step</title>
+<meta name="description" content="Free touch-typing trainer: lessons from the home row up to full sentences, live words per minute and accuracy, a colour-coded keyboard that shows which finger to use, and a heatmap of the keys you miss.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Typing Trainer</h1><p>Learn touch typing one row at a time</p></header>
+<main>
+<section class="card">
+  <div class="row"><label class="field">Lesson<select id="lesson"></select></label><label class="field">Length<select id="len"><option value="15">15 words</option><option value="30" selected>30 words</option><option value="60">60 words</option></select></label><button class="primary" id="new" type="button">New text</button></div>
+  <div class="stats"><div><b id="wpm">0</b>WPM</div><div><b id="acc">100%</b>accuracy</div><div><b id="time">0s</b>time</div></div>
+  <div style="position:relative"><div id="text" tabindex="0" aria-label="Text to type. Click here and start typing."></div><textarea id="trap" aria-hidden="true" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea></div>
+  <p id="msg" class="note" aria-live="polite">Click the text and start typing. Rest your fingers on A S D F and J K L ;.</p>
+  <div class="kb" id="kb" aria-hidden="true"></div>
+  <p class="legend">Key colours show which finger to use: pink = little finger, yellow = ring, green = middle, blue = index. Thumbs press space.</p>
+</section>
+<section class="card"><h2>Keys you miss most</h2><p id="weak" class="note">Type a lesson and your weakest keys appear here.</p><p id="best" class="note"></p><button type="button" id="clear">Clear my stats</button></section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/typing-trainer">Source on GitHub</a> · MIT · Your stats stay on this device.</footer>
+<script src="typing.js"></script><script src="app.js"></script>
+</body></html>
