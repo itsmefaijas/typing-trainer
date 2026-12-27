@@ -17,3 +17,16 @@ test('weakest keys', () => {
   const m = {}; for (let i = 0; i < 5; i++) T.record(m, 'K', i < 3); for (let i = 0; i < 4; i++) T.record(m, 'a', i < 1); T.record(m, 'z', false);
   assert.deepEqual(T.weakest(m).map(x => x.key), ['a', 'k']);
 });
+test('new lessons and drills', () => {
+  assert.match(T.generate('caps', 10, r), /[A-Z]/); assert.match(T.generate('code', 10, r), /[(){};=]/);
+  const d = T.drill(['q', 'z'], 30, r); assert.equal(d.split(' ').length, 30); assert.ok(d.split(' ').filter(w => /[qz]/.test(w)).length >= 10);
+  assert.equal(T.drill([], 5, r).split(' ').length, 5);
+  assert.ok(T.endless('home', r).split(' ').length >= 400);
+});
+test('fingers, wrong words, history', () => {
+  const m = {}; T.record(m, 'a', true); T.record(m, 'a', false); T.record(m, 'j', true);
+  const f = T.fingers(m); assert.equal(f[0].accuracy, 50); assert.equal(f[4].accuracy, 100); assert.equal(f[2].accuracy, null); assert.equal(f[0].name, 'left little');
+  assert.deepEqual(T.wrongWords('the cat sat', 'thw cat sa'), [{ word: 'the', typed: 'thw' }]); assert.deepEqual(T.wrongWords('ab cd', 'ab cx'), [{ word: 'cd', typed: 'cx' }]);
+  let h = T.addResult([], { wpm: 30, accuracy: 95 }, '2026-12-25'); h = T.addResult(h.hist, { wpm: 40, accuracy: 96 }, '2026-12-26'); h = T.addResult(h.hist, { wpm: 50, accuracy: 97 }, '2026-12-27');
+  assert.equal(h.streak, 3); assert.equal(h.avg10, 40); assert.equal(T.addResult(h.hist, { wpm: 10, accuracy: 90 }, '2026-12-29').streak, 1);
+});

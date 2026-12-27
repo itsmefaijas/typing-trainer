@@ -103,3 +103,9 @@ footer a{color:var(--blue);font-weight:600}
 .f0,.f7{background:#fde2e4}.f1,.f6{background:#fff1c1}.f2,.f5{background:#d8f3dc}.f3,.f4{background:#d7e9fb}.f8{background:#eee}
 .stats{display:flex;gap:1.4rem;justify-content:center;font-size:1.1rem}.stats b{display:block;font-size:1.6rem;text-align:center}
 .legend{font-size:.85rem;text-align:center}
+
+/* v3 features */
+#text{max-height:14rem;overflow-y:auto}
+#text span.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.chart{display:flex;align-items:flex-end;gap:4px;height:70px;margin:.4rem 0}.chart i{flex:1;max-width:24px;background:var(--grad);border-radius:4px 4px 0 0}
+.fing div{display:grid;grid-template-columns:7.5rem 1fr 3.5rem;align-items:center;gap:.5rem;margin:.2rem 0;font-size:.85rem}.fing i{height:.6rem;border-radius:999px;display:block}.fing b{text-align:right}
